@@ -105,12 +105,12 @@ def build():
          "Fuel tanker fire kills at least 31 on Cairo ring road",
          "A fuel tanker overturned and burst into flames on a busy highway "
          "around Cairo; at least 31 people died and about 21 were hurt, "
-         "Egypt's health ministry said. Flames spread to nearby cars."),
+         "Egypt's health ministry said."),
         ("CONFLICT  ·  MIDDLE EAST",
          "Houthis attack Saudi ports and Ras Tanura refinery",
          "Yemen's Houthis claimed attacks on Saudi Arabia, including the "
-         "Ras Tanura refinery and the Riyadh finance district. Oil prices "
-         "rose more than 1%. Two ships struck Iranian mines near Hormuz."),
+         "Ras Tanura refinery. Oil prices rose more than 1%; two ships "
+         "struck Iranian mines near the Strait of Hormuz."),
         ("CONFLICT  ·  UKRAINE",
          "Ukraine strikes Russian airbase, five planes damaged",
          "Ukraine said it hit five Russian military jets at Savasleyka "
@@ -132,24 +132,19 @@ def build():
     draw.line([(MARGIN + col_w + 14, 420), (MARGIN + col_w + 14, 896)],
               fill=GREY, width=1)
 
-    # Ticker strip
+    # Ticker strip — two lines, drawn once each
     draw.rectangle([(0, 916), (W, 982)], fill=INK)
     ticker = ("Nasdaq nears bear market amid AI stock sell-off  •  "
               "Kim Jong Un calls for wider deployment of tactical nuclear "
               "weapons  •  Duran Duran guitarist Andy Taylor dies at 65  •  "
               "Jennifer Barreto wins Miss Universe 2026  •  Liverpool beat "
-              "Club Brugge 3–0  •  Macy's Thanksgiving Day Parade postponed "
-              "for the first time ever")
-    tf = font(SANS, 18)
-    for line in wrap(draw, ticker, tf, W - 2 * MARGIN)[:3]:
-        draw.text((MARGIN, 922 + (wrap(draw, ticker, tf, W - 2 * MARGIN).index(line)) * 0),
-                  line, font=tf, fill=(240, 236, 228))
-    # Ticker lines are drawn one by one below (kept simple: three rows)
+              "Club Brugge 3–0")
+    tf = font(SANS, 17)
     lines = wrap(draw, ticker, tf, W - 2 * MARGIN)[:3]
-    y = 924
+    y = 920
     for line in lines:
         draw.text((MARGIN, y), line, font=tf, fill=(240, 236, 228))
-        y += 22
+        y += 20
 
     # Footer
     draw_centered(draw, 994, "Sources: Reuters  ·  BBC  ·  EIN Presswire",
