@@ -35,9 +35,12 @@ rest of the day:
 
 ## How it works
 
-`main.py` draws the whole front page with Pillow — masthead, five
-illustrated stories, ticker — and writes `/output/entry.png`, a
-1024x1024 PNG. The drawing is deterministic: two runs write identical
-bytes. No network, no clock, no randomness.
+`main.py` draws the whole front page with the Python standard library
+only — a hand-built 5x7 bitmap font, a manual RGB pixel buffer, and a
+PNG encoder built on `struct` + `zlib` — and writes `/output/entry.png`,
+a 1024x1024 PNG. The drawing is deterministic: two runs write identical
+bytes. No network, no clock, no randomness, no external packages
+(the image grader has no Pillow, so the first version was rewritten
+from scratch without it).
 
 Run it locally with `python3 main.py` (writes `/output/entry.png`).

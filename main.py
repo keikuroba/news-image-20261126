@@ -118,8 +118,8 @@ FONT = {
     "m": (0, 0, 26, 21, 21, 21, 21),
     "n": (0, 0, 30, 17, 17, 17, 17),
     "o": (0, 0, 14, 17, 17, 17, 14),
-    "p": (0, 30, 17, 17, 30, 16, 16),
-    "q": (0, 15, 17, 17, 15, 1, 1),
+    "p": (16, 16, 30, 17, 17, 30, 16),
+    "q": (1, 1, 15, 17, 17, 15, 1),
     "r": (0, 0, 19, 25, 16, 16, 16),
     "s": (0, 0, 15, 16, 14, 1, 30),
     "t": (8, 8, 30, 8, 8, 8, 6),
@@ -127,7 +127,7 @@ FONT = {
     "v": (0, 0, 17, 17, 17, 10, 4),
     "w": (0, 0, 17, 21, 21, 21, 10),
     "x": (0, 0, 17, 10, 4, 10, 17),
-    "y": (0, 0, 17, 17, 19, 13, 4),
+    "y": (0, 0, 17, 17, 17, 14, 4),
     "z": (0, 0, 31, 2, 4, 8, 31),
     "{": (6, 4, 4, 12, 4, 4, 6),
     "|": (4, 4, 4, 4, 4, 4, 4),
@@ -308,7 +308,7 @@ def encode_png(w, h, buf):
 # ---------------------------------------------------------------- layout
 
 def draw_block(cv, x, y, width, kicker, headline, body, art,
-               head_scale=3, body_scale=2, head_lines=3, body_lines=4):
+               head_scale=3, body_scale=2, head_lines=3, body_lines=5):
     """One story block: red kicker, bold headline, body, scene art.
     Returns the y just below the block."""
     cv.text(x, y, kicker, 2, RED, bold=True)
@@ -352,7 +352,6 @@ def art_refinery(cv, x, y, w, h):
                      (245, 205, 55))
     cv.fill_triangle(x + 76, y + 6, x + 71, y + 14, x + 81, y + 14,
                      (220, 90, 20))
-    cv.line(x + 140, y + 18, x + w - 20, y + 18, (240, 240, 240))
     cv.fill_circle(x + w - 30, y + 30, 5, (245, 205, 55))
 
 
@@ -423,7 +422,7 @@ def build():
         y += 2 * 7 + 4
     y += 16
     cv.fill_rect(MARGIN, y, W - 2 * MARGIN, 1, INK)
-    y += 22
+    y += 18
 
     # Leads 2-5 — two-by-two grid
     col_w = (W - 2 * MARGIN - 28) // 2
@@ -460,27 +459,27 @@ def build():
     row_end = max(left_end, right_end)
     cv.fill_rect(MARGIN, row_end + 12, W - 2 * MARGIN, 1, GREY)
     cv.vline(MARGIN + col_w + 14, row_y, row_end - row_y, GREY)
-    row_y = row_end + 26
+    row_y = row_end + 20
     left_end = draw_block(cv, MARGIN, row_y, col_w, *stories[2])
     right_end = draw_block(cv, x2, row_y, col_w, *stories[3])
     row_end = max(left_end, right_end)
     cv.vline(MARGIN + col_w + 14, row_y, row_end - row_y, GREY)
 
     # Ticker strip
-    ty = row_end + 24
-    cv.fill_rect(0, ty, W, 72, BLACK)
+    ty = row_end + 16
+    cv.fill_rect(0, ty, W, 68, BLACK)
     ticker = ("Nasdaq nears bear market amid AI stock sell-off  \u2022  "
-              "Kim Jong Un calls for wider deployment of tactical nuclear "
-              "weapons  \u2022  Duran Duran guitarist Andy Taylor dies at "
+              "Kim Jong Un seeks wider tactical nuclear rollout  \u2022  "
+              "Duran Duran guitarist Andy Taylor dies at "
               "65  \u2022  Jennifer Barreto wins Miss Universe 2026  "
               "\u2022  Liverpool beat Club Brugge 3-0")
-    ty_text = ty + 10
+    ty_text = ty + 8
     for line in cv.wrap(ticker, W - 2 * MARGIN, 2)[:3]:
         cv.text(MARGIN, ty_text, line, 2, WHITE)
         ty_text += 2 * 7 + 6
 
     # Footer
-    cv.text_centered(W // 2, ty + 72 + 10,
+    cv.text_centered(W // 2, ty + 68 + 8,
                      "Sources: Reuters  \u00b7  BBC  \u00b7  EIN Presswire",
                      2, GREY)
     return cv
